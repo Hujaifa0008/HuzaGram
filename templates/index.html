@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HuzaGram</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+
+        📸 HuzaGram
+
+    </div>
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search Huzaifa..."
+            onkeyup="searchUser()"
+        >
+
+        <div id="results"></div>
+
+    </div>
+
+    <div class="menu">
+
+        <a href="/">🏠 Home</a>
+
+        <a href="/messages">💬 Messages</a>
+
+        <a href="/notifications">❤️ Notifications</a>
+
+        <a href="/profile">👤 Profile</a>
+
+        <a href="/settings">⚙️ Settings</a>
+
+    </div>
+
+</nav>
+
+
+
+<div class="stories">
+
+    <div class="story">
+
+        <div class="story-circle"></div>
+
+        <span>huzaifa</span>
+
+    </div>
+
+    <div class="story">
+
+        <div class="story-circle"></div>
+
+        <span>huzaifa1</span>
+
+    </div>
+
+    <div class="story">
+
+        <div class="story-circle"></div>
+
+        <span>huzaifa2</span>
+
+    </div>
+
+    <div class="story">
+
+        <div class="story-circle"></div>
+
+        <span>huzaifa3</span>
+
+    </div>
+
+    <div class="story">
+
+        <div class="story-circle"></div>
+
+        <span>huzaifa4</span>
+
+    </div>
+
+    <div class="story">
+
+        <div class="story-circle"></div>
+
+        <span>huzaifa5</span>
+
+    </div>
+
+</div>
+
+
+
+<div class="feed">
+
+{% for post in posts %}
+
+<div class="post">
+
+    <div class="post-header">
+
+        <div class="avatar"></div>
+
+        <h3>{{ post.user }}</h3>
+
+    </div>
+
+    <img src="{{ post.image }}" class="post-image" alt="Post Image">
+
+    <div class="actions">
+
+        <button
+            class="like-btn"
+            onclick="likePost({{ post.id }}, this)"
+        >
+            ❤️
+        </button>
+
+        <button onclick="commentPost()">
+
+            💬
+
+        </button>
+
+        <button onclick="sharePost()">
+
+            📤
+
+        </button>
+
+        <button class="save">
+
+            🔖
+
+        </button>
+
+    </div>
+
+    <div class="likes">
+
+        <span id="likes{{post.id}}">
+
+            {{ post.likes }}
+
+        </span>
+
+        Likes
+
+    </div>
+
+    <p>
+
+        <b>{{ post.user }}</b>
+
+        {{ post.caption }}
+
+    </p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+
+</html>

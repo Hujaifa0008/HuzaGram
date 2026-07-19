@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HuzaGram - Profile</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+        📸 HuzaGram
+    </div>
+
+    <div class="menu">
+
+        <a href="/">🏠 Home</a>
+        <a href="/messages">💬 Messages</a>
+        <a href="/notifications">❤️ Notifications</a>
+        <a href="/settings">⚙️ Settings</a>
+
+    </div>
+
+</nav>
+
+<div class="profile">
+
+    <div class="profile-top">
+
+        <div class="profile-pic">
+
+            👤
+
+        </div>
+
+        <div class="profile-info">
+
+            <h1>{{ user.username }}</h1>
+
+            <p>{{ user.bio }}</p>
+
+            <div class="stats">
+
+                <div>
+
+                    <h2>{{ user.posts }}</h2>
+
+                    <span>Posts</span>
+
+                </div>
+
+                <div>
+
+                    <h2>{{ user.followers }}</h2>
+
+                    <span>Followers</span>
+
+                </div>
+
+                <div>
+
+                    <h2>{{ user.following }}</h2>
+
+                    <span>Following</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h2 style="margin-top:20px;">My Posts</h2>
+
+    <div class="gallery">
+
+        {% for post in posts %}
+
+        <img src="{{ post.image }}">
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

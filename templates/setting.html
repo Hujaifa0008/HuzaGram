@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - HuzaGram</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <div class="logo">📸 HuzaGram</div>
+
+    <div class="menu">
+        <a href="/">🏠 Home</a>
+        <a href="/profile">👤 Profile</a>
+        <a href="/messages">💬 Messages</a>
+        <a href="/notifications">❤️ Notifications</a>
+    </div>
+</nav>
+
+<div class="settings-container">
+
+    <h1>⚙️ Settings</h1>
+
+    <div class="setting-card">
+        <h3>👤 Account</h3>
+        <p>Manage your profile information.</p>
+    </div>
+
+    <div class="setting-card">
+        <h3>🔒 Privacy</h3>
+        <p>Control who can see your posts.</p>
+    </div>
+
+    <div class="setting-card">
+        <h3>🌙 Appearance</h3>
+        <p>Dark Mode Enabled</p>
+    </div>
+
+    <div class="setting-card">
+        <h3>🔔 Notifications</h3>
+        <p>Manage notification preferences.</p>
+    </div>
+
+    <div class="setting-card">
+        <h3>🚪 Logout</h3>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+</div>
+
+<script>
+function logout(){
+    alert("Logout feature will be added in the next version!");
+}
+</script>
+
+</body>
+</html>

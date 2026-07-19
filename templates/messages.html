@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HuzaGram Messages</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <div class="logo">📸 HuzaGram</div>
+
+    <div class="menu">
+        <a href="/">🏠 Home</a>
+        <a href="/profile">👤 Profile</a>
+        <a href="/notifications">❤️ Notifications</a>
+        <a href="/settings">⚙️ Settings</a>
+    </div>
+</nav>
+
+<div class="messages-container">
+
+    <h1>💬 Messages</h1>
+
+    {% for chat in chats %}
+
+    <div class="chat-card">
+
+        <div class="avatar-small">
+            👤
+        </div>
+
+        <div>
+
+            <h3>{{ chat.user }}</h3>
+
+            <p>{{ chat.message }}</p>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

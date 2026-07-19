@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HuzaGram Login</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="login-box">
+
+    <h1>📸 HuzaGram</h1>
+
+    <form>
+
+        <input type="text" placeholder="Username">
+
+        <input type="password" placeholder="Password">
+
+        <button type="button" onclick="login()">
+            Login
+        </button>
+
+    </form>
+
+    <p>
+        Demo Login Only
+    </p>
+
+</div>
+
+<script>
+
+function login(){
+
+    alert("Login system will be added with SQLite database!");
+
+    window.location="/";
+
+}
+
+</script>
+
+</body>
+</html>
